@@ -19,8 +19,8 @@ Jan est uniquement l'interface dans cette configuration. Le calcul du modèle re
 Après avoir récupéré la dernière version de ce dépôt, ouvre PowerShell dans le dossier `local-ai-models` et exécute :
 
 ```powershell
-$Base = Join-Path $env:USERPROFILE "Desktop\\IA"
-$ShortcutScript = Join-Path $Base "local-ai-models\\scripts\\create-desktop-shortcut.ps1"
+$Base = Join-Path $env:USERPROFILE "Desktop\IA"
+$ShortcutScript = Join-Path $Base "local-ai-models\scripts\create-desktop-shortcut.ps1"
 
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File $ShortcutScript -BasePath $Base
 ```
@@ -98,9 +98,9 @@ Si Jan répond, la connexion est opérationnelle.
 - Si plusieurs fichiers GGUF sont présents, le lanceur choisit Qwen par défaut.
 - Pour choisir Granite explicitement, lance le script avec :
   ```powershell
-  $Base = Join-Path $env:USERPROFILE "Desktop\\IA"
-  $StartScript = Join-Path $Base "local-ai-models\\scripts\\start-local-server.ps1"
-  powershell.exe -NoProfile -ExecutionPolicy Bypass -File $StartScript -BasePath $Base -ModelPath "$Base\\Models\\granite-4.2-3b-Q4_K_M.gguf"
+  $Base = Join-Path $env:USERPROFILE "Desktop\IA"
+  $StartScript = Join-Path $Base "local-ai-models\scripts\start-local-server.ps1"
+  powershell.exe -NoProfile -ExecutionPolicy Bypass -File $StartScript -BasePath $Base -ModelPath "$Base\Models\granite-4.2-3b-Q4_K_M.gguf"
   ```
 
 ## Références officielles
