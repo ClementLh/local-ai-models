@@ -204,6 +204,18 @@ Pour utiliser une interface graphique, installe Jan depuis son dépôt officiel 
 
 **Performances faibles :** l'inférence se fait sur CPU. Commence avec les paramètres par défaut avant de modifier le nombre de threads ou le contexte.
 
+----> 
+Exemple des dernières lignes d'exécution 
+
+4.01.842.677 I slot print_timing: id  0 | task 0 | prompt eval time =     322.08 ms /    20 tokens (   16.10 ms per token,    62.10 tokens per second)
+4.01.842.684 I slot print_timing: id  0 | task 0 |        eval time =  212829.88 ms /  2461 tokens (   86.52 ms per token,    11.56 tokens per second)
+4.01.842.685 I slot print_timing: id  0 | task 0 |       total time =  213151.96 ms /  2481 tokens
+4.01.842.686 I slot print_timing: id  0 | task 0 |    graphs reused =       2451
+4.01.842.687 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+4.01.842.715 I slot      release: id  0 | task 0 | stop processing: n_tokens = 2480, truncated = 0
+
+Je trouve le raisonnement très long pour la simplicité de la question
+
 ## Références
 
 - Guide Jan et raccourci Bureau : [docs/JAN-SETUP-FR.md](JAN-SETUP-FR.md)
