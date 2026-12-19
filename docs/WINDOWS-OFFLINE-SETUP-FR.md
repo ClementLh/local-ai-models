@@ -104,6 +104,14 @@ Le script du dépôt a un chemin llama.cpp par défaut en C:\\IA\\llama.cpp. Com
 $Server = (Get-ChildItem "$Base\\llama.cpp" -Recurse -File -Filter "llama-server.exe" | Select-Object -First 1).FullName
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$Repo\\configs\\llama-server.ps1" -ModelPath "$Models\\Qwen3-4B-Q4_K_M.gguf" -ServerPath $Server
 ~~~
+----> J'ai cette erreur lors de l'exécution : 
+PS C:\Users\LHENORCL\Desktop\IA> powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$Repo\configs\llama-server.ps1" -ModelPath "$Models\Qwen3-4B-Q4_K_M.gguf" -ServerPath $Server
+L'argument « \configs\llama-server.ps1 » du paramètre -File n'existe pas. Indiquez le chemin d'accès vers un fichier « .ps1 » existant pour l'argument du paramètre -File.
+Windows PowerShell
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+Voici ma conf 
+<img width="968" height="517" alt="image" src="https://github.com/user-attachments/assets/06c944c7-9ff4-420b-823f-d306f1be75b5" />
 
 Si le dépôt est directement dans IA, vérifie que tu as bien défini $Repo = $Base dans la section 2.
 
