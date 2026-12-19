@@ -11,7 +11,14 @@ The initial target is a CPU-only Windows workstation with 32 GB RAM. The reposit
 | [Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B-GGUF) | General-purpose assistant; explanations, refactoring and code review | Q4_K_M | ~2.5 GB | Apache 2.0 |
 | [Granite 4.2 3B](https://huggingface.co/ibm-granite/granite-4.2-3b-GGUF) | Independent comparison model with coding and instruction-following capabilities | Q4_K_M | ~2.24 GB | Apache 2.0 |
 
-**Important:** Qwen3-4B is the first model distributed through this repository's Releases. Granite 4.2 3B is the second evaluation candidate; its official GGUF download is linked above, but it is not mirrored in this repository yet. Download it on a machine that can access Hugging Face, then use the same split/transfer/reassembly workflow below if you need to move it to an offline workstation. Do not assume the model files are present in a Release unless the Release page lists them.
+### Ready-to-download releases
+
+- [Qwen3-4B – Q4_K_M (`v1.0.0`)](https://github.com/ClementLh/local-ai-models/releases/tag/v1.0.0)
+- [IBM Granite 4.2 3B – Q4_K_M](https://github.com/ClementLh/local-ai-models/releases/tag/granite-4.2-3b-q4km)
+
+Each release contains the model split into numbered parts and its own `SHA256.txt`. Download every part and the checksum file from the same release.
+
+Both models are now mirrored in this repository's Releases. Use the release links above rather than downloading model parts from different releases. The official model cards remain the source of truth for model details and licensing.
 
 Model size figures are approximate and can vary slightly by file revision. Check the upstream model card and license before using a model in a company environment. The model license does not replace your employer's software, data-handling or AI policies.
 
