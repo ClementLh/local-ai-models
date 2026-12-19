@@ -110,6 +110,10 @@ Score each answer for correctness, whether it invents APIs, completeness, instru
 - Treat generated code as untrusted until reviewed, compiled and tested.
 - This setup is intended for file-by-file assistance, not autonomous repository-wide changes.
 
+## Desktop interface with Jan
+
+To create a Windows desktop shortcut for the local server and connect Jan as a graphical chat interface, follow the French guide: [docs/JAN-SETUP-FR.md](docs/JAN-SETUP-FR.md). Jan connects to the local OpenAI-compatible endpoint at `http://127.0.0.1:9931/v1`; the model inference remains in the local llama.cpp process.
+
 ## References
 
 - [Qwen3-4B GGUF model card](https://huggingface.co/Qwen/Qwen3-4B-GGUF)
