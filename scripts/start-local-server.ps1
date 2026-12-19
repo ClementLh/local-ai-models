@@ -101,4 +101,4 @@ $ServerArguments = @(
 )
 
 Write-Host "Starting llama.cpp directly (no nested PowerShell script)."
-& $ServerPath @ServerArguments
+& $ServerPath --alias ([System.IO.Path]::GetFileNameWithoutExtension($ModelPath)) @ServerArguments
