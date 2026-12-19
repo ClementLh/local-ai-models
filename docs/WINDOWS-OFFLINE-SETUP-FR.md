@@ -100,7 +100,7 @@ Le script :
 - retrouve `llama-server.exe` ou extrait l'archive CPU ZIP si elle est présente ;
 - vérifie les chemins puis lance directement l'exécutable natif avec les paramètres documentés ci-dessous.
 
-**Correction signature PowerShell :** le script de démarrage n'appelle plus `configs\\llama-server.ps1`. Il passe directement les arguments à `llama-server.exe`, ce qui évite qu'un deuxième script PowerShell non signé soit bloqué pendant le démarrage.
+**Correction signature PowerShell :** le script de démarrage n'appelle plus `configs\llama-server.ps1`. Il passe directement les arguments à `llama-server.exe`, ce qui évite qu'un deuxième script PowerShell non signé soit bloqué pendant le démarrage.
 
 Pour choisir explicitement un modèle si plusieurs sont présents, ajoute `-ModelPath "CHEMIN_COMPLET_DU_MODELE.gguf"` à la commande `powershell.exe`. Exemple :
 
@@ -181,8 +181,8 @@ Arrête le serveur en cours avec `Ctrl+C`, puis relance le script de démarrage 
 Pour créer un raccourci **Start Local AI** sur le Bureau, exécute :
 
 ~~~powershell
-$Base = Join-Path $env:USERPROFILE "Desktop\\IA"
-$ShortcutScript = Join-Path $Base "local-ai-models\\scripts\\create-desktop-shortcut.ps1"
+$Base = Join-Path $env:USERPROFILE "Desktop\IA"
+$ShortcutScript = Join-Path $Base "local-ai-models\scripts\create-desktop-shortcut.ps1"
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File $ShortcutScript -BasePath $Base
 ~~~
 
