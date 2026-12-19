@@ -91,7 +91,9 @@ Write-Host ""
 
 # Launch the native executable directly. Do not invoke a second PowerShell
 # script here: nested unsigned scripts may be blocked by execution policy.
+$ModelAlias = [System.IO.Path]::GetFileNameWithoutExtension($ModelPath)
 $ServerArguments = @(
+    "--alias", $ModelAlias,
     "--model", $ModelPath,
     "--ctx-size", "$ContextSize",
     "--threads", "$Threads",
@@ -101,4 +103,4 @@ $ServerArguments = @(
 )
 
 Write-Host "Starting llama.cpp directly (no nested PowerShell script)."
-& $ServerPath --alias ([System.IO.Path]::GetFileNameWithoutExtension($ModelPath)) @ServerArguments
+& $ServerPath @ServerArguments
