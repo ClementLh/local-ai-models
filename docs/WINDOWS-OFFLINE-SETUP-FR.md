@@ -238,6 +238,71 @@ Si le serveur refuse de démarrer avec une erreur indiquant que `--reasoning` es
 
 Ne modifie pas les paramètres CPU tant que ce test n'a pas été fait : les mesures actuelles montrent déjà environ 11,56 tokens/s. Le principal problème observé était la génération excessive (2 461 tokens pour une question très simple), pas le traitement initial du prompt.
 
+------------- Intégration proxyAI
+
+{
+    "models":  [
+                   {
+                       "name":  "Qwen3-4B-Q4_K_M",
+                       "model":  "Qwen3-4B-Q4_K_M",
+                       "modified_at":  "",
+                       "size":  "",
+                       "digest":  "",
+                       "type":  "model",
+                       "description":  "",
+                       "tags":  [
+                                    ""
+                                ],
+                       "capabilities":  [
+                                            "completion"
+                                        ],
+                       "parameters":  "",
+                       "details":  {
+                                       "parent_model":  "",
+                                       "format":  "gguf",
+                                       "family":  "",
+                                       "families":  [
+                                                        ""
+                                                    ],
+                                       "parameter_size":  "",
+                                       "quantization_level":  ""
+                                   }
+                   }
+               ],
+    "object":  "list",
+    "data":  [
+                 {
+                     "id":  "Qwen3-4B-Q4_K_M",
+                     "aliases":  [
+                                     "Qwen3-4B-Q4_K_M"
+                                 ],
+                     "tags":  [
+
+                              ],
+                     "object":  "model",
+                     "architecture":  {
+                                          "input_modalities":  [
+                                                                   "text"
+                                                               ],
+                                          "output_modalities":  [
+                                                                    "text"
+                                                                ]
+                                      },
+                     "created":  1797712887,
+                     "owned_by":  "llamacpp",
+                     "meta":  {
+                                  "vocab_type":  2,
+                                  "n_vocab":  151936,
+                                  "n_ctx":  8192,
+                                  "n_ctx_train":  40960,
+                                  "n_embd":  2560,
+                                  "n_params":  4022468096,
+                                  "size":  2491323904,
+                                  "ftype":  "Q4_K - Medium"
+                              }
+                 }
+             ]
+}
 ## Références
 
 - Guide Jan et raccourci Bureau : [docs/JAN-SETUP-FR.md](JAN-SETUP-FR.md)
