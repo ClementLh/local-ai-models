@@ -20,10 +20,6 @@ if ([string]::IsNullOrWhiteSpace($BasePath)) {
 }
 $BasePath = [System.IO.Path]::GetFullPath($BasePath)
 
-$Launcher = Join-Path $RepoRoot "configs\llama-server.ps1"
-if (-not (Test-Path -LiteralPath $Launcher -PathType Leaf)) {
-    throw "Launcher script not found: $Launcher"
-}
 if (-not (Test-Path -LiteralPath $BasePath -PathType Container)) {
     throw "Base folder not found: $BasePath"
 }
@@ -93,5 +89,16 @@ Write-Host "API    : http://127.0.0.1:$Port/v1"
 Write-Host "Health : http://127.0.0.1:$Port/health"
 Write-Host ""
 
-# Reuse the repository's single source of truth for server arguments.
-& $Launcher -ModelPath $ModelPath -ServerPath $ServerPath -ContextSize $ContextSize -Threads $Threads -Port $Port
+# Launch the native executable directly. Do not invoke a second PowerShell
+# script here: nested unsigned scripts may be blocked by execution policy.
+$ServerArguments = @(
+    "--model", $ModelPath,
+    "--ctx-size", "$ContextSize",
+    "--threads", "$Threads",
+    "--n-gpu-layers", "0",
+    "--host", "127.0.0.1",
+    "--port", "$Port"
+)
+
+Write-Host "Starting llama.cpp directly (no nested PowerShell script)."
+& $ServerPath @ServerArguments
