@@ -4,6 +4,29 @@ Ce guide configure Jan comme interface graphique pour le serveur llama.cpp déj�
 
 > **Sécurité en environnement professionnel :** utilise Jan et les exécutables téléchargés uniquement si la politique informatique de ton entreprise l'autorise. Le fait que le serveur écoute en local ne constitue pas à lui seul une autorisation d'utiliser du code propriétaire ou des données professionnelles. Respecte les règles internes avant de coller du code dans l'interface.
 
+## Alternative recommandée : interface Web intégrée à llama.cpp
+
+Si tu ne peux pas installer Jan (par exemple parce que les fichiers `.exe` sont bloqués), commence par cette solution : la distribution llama.cpp peut fournir sa propre interface de chat dans le navigateur. Elle ne nécessite pas d'installation supplémentaire.
+
+1. Démarre ton serveur avec le raccourci **Start Local AI**.
+2. Laisse la fenêtre PowerShell ouverte.
+3. Ouvre Edge ou Chrome sur le PC professionnel.
+4. Va à l'adresse :
+
+   `http://127.0.0.1:9931`
+
+Tu devrais voir l'interface Web de llama.cpp et pouvoir discuter avec le modèle déjà chargé. L'interface et l'API utilisent le même serveur local : aucun token facturé ni compte distant n'est nécessaire.
+
+Si la page ne s'affiche pas :
+- Vérifie que le serveur est toujours actif dans la fenêtre PowerShell.
+- Vérifie l'adresse `http://127.0.0.1:9931` (sans `/v1`).
+- Essaie `http://localhost:9931`.
+- Si tu obtiens une erreur ou une page vide, relève le message affiché dans le navigateur et les dernières lignes de la fenêtre PowerShell. Certaines anciennes distributions ou archives personnalisées peuvent ne pas embarquer les fichiers de l'interface Web.
+
+**Confidentialité :** l'adresse `127.0.0.1` désigne le PC lui-même. Le serveur du dépôt est configuré pour écouter uniquement sur cette interface locale, pas sur le réseau de l'entreprise.
+
+---
+
 ## 1. Télécharger Jan
 
 1. Ouvre le dépôt officiel : https://github.com/janhq/jan
