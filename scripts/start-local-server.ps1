@@ -98,6 +98,7 @@ $ServerArguments = @(
     "--ctx-size", "$ContextSize",
     "--threads", "$Threads",
     "--n-gpu-layers", "0",
+    "--reasoning", "off",
     "--host", "127.0.0.1",
     "--port", "$Port"
 )
