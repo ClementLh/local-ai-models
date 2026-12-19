@@ -96,14 +96,24 @@ Move-Item "$Base\Qwen3-4B-Q4_K_M.gguf" $Models
 
 ## 6. Démarrer le serveur
 
-Le script du dépôt a un chemin llama.cpp par défaut en C:\IA\llama.cpp. Comme l'installation est sous le Bureau, passe le chemin trouvé après extraction :
+Le script du dépôt a un chemin llama.cpp par défaut en C:\\IA\\llama.cpp. Comme l'installation est sous le Bureau, passe le chemin trouvé après extraction.
+
+**Important — si PowerShell indique que le script n'est pas signé**, n'essaie pas de modifier la stratégie de sécurité du poste. Depuis une fenêtre PowerShell ouverte dans le dossier IA, utilise la commande ci-dessous. Elle demande à cette nouvelle instance PowerShell d'appliquer Bypass uniquement à son processus :
 
 ~~~powershell
-$Server = (Get-ChildItem "$Base\llama.cpp" -Recurse -File -Filter "llama-server.exe" | Select-Object -First 1).FullName
-& "$Repo\configs\llama-server.ps1" -ModelPath "$Models\Qwen3-4B-Q4_K_M.gguf" -ServerPath $Server
+$Server = (Get-ChildItem "$Base\\llama.cpp" -Recurse -File -Filter "llama-server.exe" | Select-Object -First 1).FullName
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$Repo\\configs\\llama-server.ps1" -ModelPath "$Models\\Qwen3-4B-Q4_K_M.gguf" -ServerPath $Server
 ~~~
 
-Paramètres par défaut :
+Si le dépôt est directement dans IA, vérifie que tu as bien défini $Repo = $Base dans la section 2.
+
+Si l'entreprise impose une stratégie via MachinePolicy ou UserPolicy, le paramètre Bypass peut être ignoré ou refusé. Ne tente pas de contourner une stratégie imposée par l'entreprise : contacte le service informatique ou demande une méthode d'exécution approuvée. Tu peux consulter les stratégies avec :
+
+~~~powershell
+Get-ExecutionPolicy -List
+~~~
+
+Paramètres par défaut du serveur :
 - CPU uniquement (aucune couche GPU) ;
 - contexte de 8 192 tokens ;
 - 6 threads CPU ;
