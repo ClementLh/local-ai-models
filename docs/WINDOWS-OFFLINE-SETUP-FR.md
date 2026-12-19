@@ -176,7 +176,21 @@ Move-Item (Join-Path $Base "Granite-transfer\granite-4.2-3b-Q4_K_M.gguf") $Model
 
 Arrête le serveur en cours avec `Ctrl+C`, puis relance le script de démarrage en indiquant explicitement le modèle Granite avec `-ModelPath` (voir l'exemple de la section 4).
 
-## 8. Dépannage
+## 8. Raccourci Bureau et interface graphique Jan
+
+Pour créer un raccourci **Start Local AI** sur le Bureau, exécute :
+
+~~~powershell
+$Base = Join-Path $env:USERPROFILE "Desktop\\IA"
+$ShortcutScript = Join-Path $Base "local-ai-models\\scripts\\create-desktop-shortcut.ps1"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File $ShortcutScript -BasePath $Base
+~~~
+
+Double-clique ensuite sur le raccourci pour démarrer le serveur. Laisse la fenêtre PowerShell ouverte pendant l'utilisation ; arrête le serveur avec `Ctrl+C`.
+
+Pour utiliser une interface graphique, installe Jan depuis son dépôt officiel et suis le guide détaillé [docs/JAN-SETUP-FR.md](JAN-SETUP-FR.md). Le fournisseur Jan doit être configuré en OpenAI-compatible avec l'URL `http://127.0.0.1:9931/v1`.
+
+## 9. Dépannage
 
 **Le script de démarrage est introuvable :** vérifie que le dépôt a bien été téléchargé dans `%USERPROFILE%\Desktop\IA`. La commande de démarrage recherche le script dans tous les sous-dossiers.
 
@@ -191,6 +205,10 @@ Arrête le serveur en cours avec `Ctrl+C`, puis relance le script de démarrage 
 **Performances faibles :** l'inférence se fait sur CPU. Commence avec les paramètres par défaut avant de modifier le nombre de threads ou le contexte.
 
 ## Références
+
+- Guide Jan et raccourci Bureau : [docs/JAN-SETUP-FR.md](JAN-SETUP-FR.md)
+- Dépôt officiel Jan : https://github.com/janhq/jan
+- Documentation Jan — endpoints personnalisés : https://docs.jan.ai/desktop/remote-models/custom-endpoint
 
 - Qwen3-4B GGUF : https://huggingface.co/Qwen/Qwen3-4B-GGUF
 - Release Qwen : https://github.com/ClementLh/local-ai-models/releases/tag/v1.0.0
