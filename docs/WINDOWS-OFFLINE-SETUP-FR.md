@@ -216,6 +216,28 @@ Exemple des dernières lignes d'exécution
 
 Je trouve le raisonnement très long pour la simplicité de la question
 
+
+### Réduire fortement le temps de réponse de Qwen3
+
+Qwen3 peut produire un long raisonnement interne avant sa réponse. Pour l'usage courant (questions Java, explications simples, petites corrections), le script de démarrage désactive maintenant ce mode avec `--reasoning off`. Cela ne change pas le modèle ni sa vitesse de génération brute ; cela évite surtout de générer des centaines ou milliers de tokens de réflexion inutiles pour les questions simples.
+
+Pour récupérer cette modification :
+
+```powershell
+cd "$env:USERPROFILE\Desktop\IA\local-ai-models"
+git pull origin main
+```
+
+Arrête l'ancien serveur avec `Ctrl+C`, puis relance **Start Local AI**. Au démarrage, vérifie dans les logs que le template indique que le raisonnement est désactivé (selon la version, une ligne du type `thinking = 0`).
+
+Si le serveur refuse de démarrer avec une erreur indiquant que `--reasoning` est une option inconnue, vérifie les options disponibles avec :
+
+```powershell
+& "$((Get-ChildItem "$env:USERPROFILE\Desktop\IA" -Recurse -Filter llama-server.exe | Select-Object -First 1).FullName)" --help | Select-String -Pattern "reasoning"
+```
+
+Ne modifie pas les paramètres CPU tant que ce test n'a pas été fait : les mesures actuelles montrent déjà environ 11,56 tokens/s. Le principal problème observé était la génération excessive (2 461 tokens pour une question très simple), pas le traitement initial du prompt.
+
 ## Références
 
 - Guide Jan et raccourci Bureau : [docs/JAN-SETUP-FR.md](JAN-SETUP-FR.md)
