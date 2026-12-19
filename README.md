@@ -112,7 +112,7 @@ Score each answer for correctness, whether it invents APIs, completeness, instru
 
 ## Desktop interface with Jan
 
-To create a Windows desktop shortcut for the local server and connect Jan as a graphical chat interface, follow the French guide: [docs/JAN-SETUP-FR.md](docs/JAN-SETUP-FR.md). Jan connects to the local OpenAI-compatible endpoint at `http://127.0.0.1:9931/v1`; the model inference remains in the local llama.cpp process.
+To create a Windows desktop shortcut and use the built-in llama.cpp browser chat UI, follow the French guide: [docs/JAN-SETUP-FR.md](docs/JAN-SETUP-FR.md). Start the server and open `http://127.0.0.1:9931` in a browser. Jan is documented as an optional alternative if desktop installation is permitted.
 
 ## References
 
