@@ -72,6 +72,28 @@ Write-Host "Script de démarrage : $StartPath"
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File $StartPath -BasePath $Base
 ~~~
 
+
+--------> Erreur lors du lancement du script : 
+
+PS C:\Users\LHENORCL\Desktop\IA> powershell.exe -NoProfile -ExecutionPolicy Bypass -File $StartPath -BasePath $Base
+Installation folder : C:\Users\LHENORCL\Desktop\IA
+Repository          : C:\Users\LHENORCL\Desktop\IA\local-ai-models
+
+Model  : C:\Users\LHENORCL\Desktop\IA\Models\Qwen3-4B-Q4_K_M.gguf
+Server : C:\Users\LHENORCL\Desktop\IA\llama-b13523-bin-win-cpu-x64\llama-server.exe
+API    : http://127.0.0.1:9931/v1
+Health : http://127.0.0.1:9931/health
+
+& : Impossible de charger le fichier C:\Users\LHENORCL\Desktop\IA\local-ai-models\configs\llama-server.ps1. Le fichier
+C:\Users\LHENORCL\Desktop\IA\local-ai-models\configs\llama-server.ps1 n’est pas signé numériquement. Vous ne pouvez
+pas exécuter ce script sur le système actuel. Pour plus d’informations sur l’exécution de scripts et la définition de
+stratégies d’exécution, voir la rubrique about_Execution_Policies à l’adresse
+https://go.microsoft.com/fwlink/?LinkID=135170.
+Au caractère C:\Users\LHENORCL\Desktop\IA\local-ai-models\scripts\start-local-server.ps1:97 : 3
++ & $Launcher -ModelPath $ModelPath -ServerPath $ServerPath -ContextSiz ...
++   ~~~~~~~~~
+    + CategoryInfo          : Erreur de sécurité : (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : UnauthorizedAccess
 Le script :
 - retrouve le dépôt à partir de son propre emplacement ;
 - recherche le modèle GGUF reconstitué (il privilégie Qwen s'il y a aussi Granite) ;
