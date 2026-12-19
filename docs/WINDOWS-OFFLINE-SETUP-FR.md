@@ -98,7 +98,9 @@ Le script :
 - retrouve le dépôt à partir de son propre emplacement ;
 - recherche le modèle GGUF reconstitué (il privilégie Qwen s'il y a aussi Granite) ;
 - retrouve `llama-server.exe` ou extrait l'archive CPU ZIP si elle est présente ;
-- vérifie les chemins puis lance le serveur avec les paramètres documentés ci-dessous.
+- vérifie les chemins puis lance directement l'exécutable natif avec les paramètres documentés ci-dessous.
+
+**Correction signature PowerShell :** le script de démarrage n'appelle plus `configs\\llama-server.ps1`. Il passe directement les arguments à `llama-server.exe`, ce qui évite qu'un deuxième script PowerShell non signé soit bloqué pendant le démarrage.
 
 Pour choisir explicitement un modèle si plusieurs sont présents, ajoute `-ModelPath "CHEMIN_COMPLET_DU_MODELE.gguf"` à la commande `powershell.exe`. Exemple :
 
