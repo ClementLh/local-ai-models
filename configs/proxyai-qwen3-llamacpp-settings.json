@@ -1,0 +1,31 @@
+[
+  {
+    "id": "c9d3d39e-0888-49e1-8498-d222404e8a61",
+    "name": "Local Qwen3 - llama.cpp",
+    "template": "LLAMA_CPP",
+    "apiKey": "sk-no-key",
+    "contextWindowSize": 8192,
+    "chatCompletionSettings": {
+      "url": "http://127.0.0.1:9931/v1/chat/completions",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer sk-no-key",
+        "X-LLM-Application-Tag": "proxyai"
+      },
+      "body": {
+        "stream": true,
+        "model": "Qwen3-4B-Q4_K_M",
+        "temperature": 0.2,
+        "max_tokens": 2048
+      }
+    },
+    "codeCompletionSettings": {
+      "codeCompletionsEnabled": false,
+      "parseResponseAsChatCompletions": false,
+      "infillTemplate": "OPENAI",
+      "url": "",
+      "headers": {},
+      "body": {}
+    }
+  }
+]
